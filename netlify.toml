@@ -1,0 +1,22 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+  # Writes your real site address into the WhatsApp preview tags
+  command = 'sed -i "s|__SITE__|${URL%/}|g" public/index.html'
+
+[[redirects]]
+  from = "/dashboard.jpg"
+  to = "/.netlify/functions/photo?id=dashboard"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"

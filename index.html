@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Live progress of the PTC annual shutdown activities.">
+<meta name="theme-color" content="#12326b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PTC Annual Shutdown Progress Tracker - Live Updates">
+<meta property="og:description" content="Live progress of the shutdown activities. Tap to see the latest status.">
+<meta property="og:image" content="__SITE__/dashboard.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="__SITE__/dashboard.jpg">
+<title>PTC Annual Shutdown Progress Tracker - Live Updates</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--tx:#1b1f24;--mu:#667085;--bd:#e2e5ea;--ac:#2f6fed;--ok:#1a9d5c;--wn:#d99a00;--bad:#d64545}
+@media(prefers-color-scheme:dark){:root{--bg:#121417;--card:#1c2025;--tx:#eceff3;--mu:#98a2b3;--bd:#2d333b;--ac:#6b9bff;--ok:#3ccf86;--wn:#f0bb2e;--bad:#ff7070}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0 auto;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:760px;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+body.ro .own{display:none!important}
+button,.btn{font:inherit;font-size:13.5px;font-weight:600;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:9px 12px;min-height:40px;cursor:pointer;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+input,textarea{font:inherit;font-size:16px;width:100%;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+label{display:block;font-size:12.5px;color:var(--mu);margin-top:8px}
+label input,label textarea{margin-top:3px;color:var(--tx)}
+.top,.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px}
+h1{font-size:18px;margin:0 0 4px;line-height:1.25}
+.live{color:var(--ok);font-size:11.5px;font-weight:800;letter-spacing:.06em}
+.now{color:var(--mu);font-size:12.5px;margin-top:6px}
+.cm{font-size:13.5px;font-style:italic;margin:4px 0}
+.big{display:flex;align-items:baseline;gap:8px;margin:6px 0}
+.big b{font-size:40px;line-height:1}
+.bar{height:10px;background:var(--bd);border-radius:6px;overflow:hidden;position:relative;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:6px;transition:width .3s}
+.top .bar{overflow:visible}.bar u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--tx);opacity:.7}
+.sub{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:12.5px;color:var(--mu);margin-top:6px}
+.rm{background:var(--bg);border-radius:8px;padding:7px 9px;margin-top:8px;font-size:13px;white-space:pre-wrap}
+.tabs{display:flex;gap:6px;margin:12px 0;overflow-x:auto}.tabs button{flex:1}
+.tabs button.on,.chips button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.chips button{border-radius:18px;white-space:nowrap}
+.grp{font-weight:700;font-size:12px;letter-spacing:.06em;color:var(--mu);margin:16px 2px 6px}
+.card{padding:12px;margin-bottom:8px;border-radius:12px}
+.t{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.t span{font-weight:600}
+.t em{font-style:normal;font-weight:800;font-size:20px;white-space:nowrap;line-height:1.1}
+.dn{color:var(--ok);font-size:12.5px;font-weight:600;margin-top:2px}
+.rs{color:var(--mu);font-size:12px;margin-top:2px}
+.ph{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.th{position:relative}.th img{width:92px;height:92px;object-fit:cover;border-radius:8px;display:block;background:var(--bd)}
+.th .x{position:absolute;top:2px;right:2px;min-height:26px;width:26px;padding:0;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;border:0}
+.row2{display:flex;gap:8px;margin-top:10px}.row2>*{flex:1}
+.ed{border-top:1px solid var(--bd);margin-top:10px;padding-top:4px}
+.ed button{margin-top:10px;width:100%}.ed .dg{border-color:var(--bad);color:var(--bad)}
+.qk{display:flex;gap:8px;align-items:center;margin-top:12px}.qk input{width:80px}.qk button{margin:0;flex:1}
+.slots{max-height:360px;overflow-y:auto;margin-top:10px;border:1px solid var(--bd);border-radius:10px;padding:0 8px 8px}
+.slot{border-bottom:1px dashed var(--bd);padding:8px 0}.slot:last-child{border:0}
+.r3{display:flex;gap:8px;align-items:flex-end}.r3 label{flex:1;margin:0}.r3 button{width:42px;margin:0;flex:none;padding:0}
+.ed .two{display:flex;gap:8px}.ed .two button{flex:1}
+.note{color:var(--mu);font-size:12px;text-align:center;margin-top:12px}
+#dimg{width:100%;height:auto;display:block;border-radius:10px;background:#fff;border:1px solid var(--bd)}
+#vd .row2{flex-wrap:wrap}#vd .row2>*{flex:1 1 30%}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:50;display:flex;align-items:center;justify-content:center;padding:10px}
+#lb img{max-width:100%;max-height:100%;object-fit:contain}
+@media(max-width:420px){.top,.card{padding:11px}.big b{font-size:34px}.th img{width:86px;height:86px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body class="ro">
+<div class="top">
+  <div class="live">● LIVE UPDATES</div>
+  <h1 id="ttl"></h1>
+  <div class="cm" id="ocm"></div>
+  <div class="now">As of <span id="asof"></span> · <span id="svs" aria-live="polite"></span></div>
+  <div class="big"><b id="tot">0%</b><span id="lbl" style="color:var(--mu)">total completion</span></div>
+  <div class="bar"><i id="bar" style="width:0"></i><u id="plan" style="left:0"></u></div>
+  <div class="sub"><span>Planned by now: <b id="pl">0%</b></span><span id="gap"></span></div>
+  <div class="rm" id="grm" hidden></div>
+</div>
+<nav class="tabs">
+  <button class="on" data-tab="a">Activities</button>
+  <button data-tab="d">Dashboard</button>
+  <button class="own" data-tab="s">Settings</button>
+</nav>
+<section id="va">
+  <div class="chips" id="chips"></div>
+  <main id="list"></main>
+  <div class="own" style="margin-top:12px"><button id="addact" style="width:100%">+ Add activity</button></div>
+</section>
+<section id="vd" hidden>
+  <img id="dimg" alt="Dashboard of current progress">
+  <div class="row2"><button id="shr">Share (WhatsApp)</button><button id="sv">Save image</button><button id="cp">Copy message</button></div>
+  <div class="note" id="hint">Tap Share, then choose WhatsApp. The full image is sent as a picture.</div>
+</section>
+<section id="vs" hidden></section>
+<div class="note" id="by" style="color:var(--tx)"></div>
+<div class="note"><button id="lg" style="min-height:34px;border-radius:16px;font-size:12.5px">Editor login</button></div>
+<datalist id="gl"></datalist>
+<div id="lb" hidden><img id="lbi" alt="Photo"></div>
+
+<script>
+const SEED={"title":"PTC Annual Shutdown Progress Tracker","by":"Engr. John Louiese Villadore - JLL SFE-Electrical","remarks":"","comment":"","weights":{"ELECTRICAL":80,"MECHANICAL":15,"UTILITIES":5},"acts":[{"id":"a1","g":"ELECTRICAL","t":"Pre-Thermal Scanning of Electrical Panels","r":"JLL/Electrical Contractor","n":"Pre-Thermal Scanning","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-06T00:00","h":24,"p":null},{"a":"2026-12-07T00:00","h":24,"p":null},{"a":"2026-12-08T00:00","h":24,"p":null},{"a":"2026-12-09T00:00","h":24,"p":null},{"a":"2026-12-10T00:00","h":24,"p":null},{"a":"2026-12-11T00:00","h":24,"p":null},{"a":"2026-12-12T00:00","h":24,"p":null}]},{"id":"a2","g":"ELECTRICAL","t":"Setup of Temporary Power Supply for Lighting, Transfer of Mobile Genset to LB Exit near Gym","r":"JLL/NESBA","n":"Temp Power for Lighting & Genset Transfer","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-23T08:00","h":1,"p":null},{"a":"2026-12-23T09:00","h":1,"p":null},{"a":"2026-12-23T10:00","h":1,"p":null},{"a":"2026-12-23T11:00","h":1,"p":null},{"a":"2026-12-23T12:00","h":1,"p":null},{"a":"2026-12-23T13:00","h":1,"p":null},{"a":"2026-12-23T14:00","h":1,"p":null},{"a":"2026-12-23T15:00","h":1,"p":null},{"a":"2026-12-23T16:00","h":1,"p":null},{"a":"2026-12-23T17:00","h":1,"p":null},{"a":"2026-12-23T18:00","h":1,"p":null},{"a":"2026-12-23T19:00","h":1,"p":null},{"a":"2026-12-24T06:00","h":1,"p":null},{"a":"2026-12-24T07:00","h":1,"p":null},{"a":"2026-12-24T08:00","h":1,"p":null}]},{"id":"a3","g":"ELECTRICAL","t":"Setup of Temporary Power Station for FACP and Radio Repeater","r":"JLL/NESBA","n":"Temp Power for FACP & Radio Repeater","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-24T06:00","h":1,"p":null},{"a":"2026-12-24T07:00","h":1,"p":null},{"a":"2026-12-24T08:00","h":1,"p":null}]},{"id":"a4","g":"ELECTRICAL","t":"Electrical De-energization, ATS & Genset Set to Manual","r":"JLL/NESBA","n":"De-energization, ATS & Genset to Manual","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-23T18:00","h":1,"p":null},{"a":"2026-12-23T19:00","h":1,"p":null},{"a":"2026-12-23T20:00","h":1,"p":null},{"a":"2026-12-23T21:00","h":1,"p":null},{"a":"2026-12-23T22:00","h":1,"p":null},{"a":"2026-12-23T23:00","h":1,"p":null},{"a":"2026-12-24T00:00","h":1,"p":null},{"a":"2026-12-24T01:00","h":1,"p":null},{"a":"2026-12-24T02:00","h":1,"p":null},{"a":"2026-12-24T03:00","h":1,"p":null},{"a":"2026-12-24T04:00","h":1,"p":null}]},{"id":"a5","g":"ELECTRICAL","t":"Annual PM of MVSG","r":"JLL/Electrical Contractor","n":"Annual PM – MVSG","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-24T06:00","h":1,"p":null},{"a":"2026-12-24T07:00","h":1,"p":null},{"a":"2026-12-24T08:00","h":1,"p":null},{"a":"2026-12-24T09:00","h":1,"p":null},{"a":"2026-12-24T10:00","h":1,"p":null},{"a":"2026-12-24T11:00","h":1,"p":null},{"a":"2026-12-24T12:00","h":1,"p":null},{"a":"2026-12-24T13:00","h":1,"p":null},{"a":"2026-12-24T14:00","h":1,"p":null},{"a":"2026-12-24T15:00","h":1,"p":null},{"a":"2026-12-24T16:00","h":1,"p":null},{"a":"2026-12-24T17:00","h":1,"p":null},{"a":"2026-12-24T18:00","h":1,"p":null}]},{"id":"a6","g":"ELECTRICAL","t":"Annual PM of Transformer","r":"JLL/Electrical Contractor","n":"Annual PM – Transformer","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-24T06:00","h":1,"p":null},{"a":"2026-12-24T07:00","h":1,"p":null},{"a":"2026-12-24T08:00","h":1,"p":null},{"a":"2026-12-24T09:00","h":1,"p":null},{"a":"2026-12-24T10:00","h":1,"p":null},{"a":"2026-12-24T11:00","h":1,"p":null},{"a":"2026-12-24T12:00","h":1,"p":null},{"a":"2026-12-24T13:00","h":1,"p":null},{"a":"2026-12-24T14:00","h":1,"p":null},{"a":"2026-12-24T15:00","h":1,"p":null},{"a":"2026-12-24T16:00","h":1,"p":null},{"a":"2026-12-24T17:00","h":1,"p":null},{"a":"2026-12-24T18:00","h":1,"p":null}]},{"id":"a7","g":"ELECTRICAL","t":"Annual PM of LVSG","r":"JLL/Electrical Contractor","n":"Annual PM – LVSG","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-24T06:00","h":1,"p":null},{"a":"2026-12-24T07:00","h":1,"p":null},{"a":"2026-12-24T08:00","h":1,"p":null},{"a":"2026-12-24T09:00","h":1,"p":null},{"a":"2026-12-24T10:00","h":1,"p":null},{"a":"2026-12-24T11:00","h":1,"p":null},{"a":"2026-12-24T12:00","h":1,"p":null},{"a":"2026-12-24T13:00","h":1,"p":null},{"a":"2026-12-24T14:00","h":1,"p":null},{"a":"2026-12-24T15:00","h":1,"p":null},{"a":"2026-12-24T16:00","h":1,"p":null},{"a":"2026-12-24T17:00","h":1,"p":null},{"a":"2026-12-24T18:00","h":1,"p":null}]},{"id":"a8","g":"ELECTRICAL","t":"Annual PM of LB Downstream Panels","r":"JLL/Electrical Contractor","n":"Annual PM – LB Downstream Panels","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-24T06:00","h":1,"p":null},{"a":"2026-12-24T07:00","h":1,"p":null},{"a":"2026-12-24T08:00","h":1,"p":null},{"a":"2026-12-24T09:00","h":1,"p":null},{"a":"2026-12-24T10:00","h":1,"p":null},{"a":"2026-12-24T11:00","h":1,"p":null},{"a":"2026-12-24T12:00","h":1,"p":null},{"a":"2026-12-24T13:00","h":1,"p":null},{"a":"2026-12-24T14:00","h":1,"p":null},{"a":"2026-12-24T15:00","h":1,"p":null},{"a":"2026-12-24T16:00","h":1,"p":null},{"a":"2026-12-24T17:00","h":1,"p":null},{"a":"2026-12-24T18:00","h":1,"p":null}]},{"id":"a9","g":"ELECTRICAL","t":"Annual PM of RDD & DDM Downstream Panels","r":"JLL/Electrical Contractor","n":"Annual PM – RDD & DDM Panels","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-25T06:00","h":1,"p":null},{"a":"2026-12-25T07:00","h":1,"p":null},{"a":"2026-12-25T08:00","h":1,"p":null},{"a":"2026-12-25T09:00","h":1,"p":null},{"a":"2026-12-25T10:00","h":1,"p":null},{"a":"2026-12-25T11:00","h":1,"p":null},{"a":"2026-12-25T12:00","h":1,"p":null},{"a":"2026-12-25T13:00","h":1,"p":null},{"a":"2026-12-25T14:00","h":1,"p":null},{"a":"2026-12-25T15:00","h":1,"p":null},{"a":"2026-12-25T16:00","h":1,"p":null},{"a":"2026-12-25T17:00","h":1,"p":null},{"a":"2026-12-25T18:00","h":1,"p":null}]},{"id":"a11","g":"ELECTRICAL","t":"Electrical Energization (MVSG, Transformer, LVSG, Synchro, LB Downstream Panels)","r":"JLL/Electrical Contractor","n":"Energization – MVSG, TX, LVSG, LB","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-24T18:00","h":1,"p":null},{"a":"2026-12-24T19:00","h":1,"p":null},{"a":"2026-12-24T20:00","h":1,"p":null},{"a":"2026-12-24T21:00","h":1,"p":null},{"a":"2026-12-24T22:00","h":1,"p":null}]},{"id":"a12","g":"ELECTRICAL","t":"Electrical Energization (RDD & DDM Downstream Panels)","r":"JLL/Electrical Contractor","n":"Energization – RDD & DDM Panels","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-25T18:00","h":1,"p":null},{"a":"2026-12-25T19:00","h":1,"p":null},{"a":"2026-12-25T20:00","h":1,"p":null},{"a":"2026-12-25T21:00","h":1,"p":null}]},{"id":"a13","g":"ELECTRICAL","t":"Post-Thermal Scanning of Electrical Panels","r":"JLL/Electrical Contractor","n":"Post-Thermal Scanning","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-27T00:00","h":24,"p":null},{"a":"2026-12-28T00:00","h":24,"p":null},{"a":"2026-12-29T00:00","h":24,"p":null},{"a":"2026-12-30T00:00","h":24,"p":null},{"a":"2026-12-31T00:00","h":24,"p":null},{"a":"2027-01-01T00:00","h":24,"p":null},{"a":"2027-01-02T00:00","h":24,"p":null}]},{"id":"a14","g":"MECHANICAL","t":"HVAC Rampdown (Dec 23 night)","r":"JLL","n":"HVAC Rampdown","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-23T18:00","h":1,"p":null},{"a":"2026-12-23T19:00","h":1,"p":null},{"a":"2026-12-23T20:00","h":1,"p":null},{"a":"2026-12-23T21:00","h":1,"p":null},{"a":"2026-12-23T22:00","h":1,"p":null},{"a":"2026-12-23T23:00","h":1,"p":null},{"a":"2026-12-24T00:00","h":1,"p":null},{"a":"2026-12-24T01:00","h":1,"p":null},{"a":"2026-12-24T02:00","h":1,"p":null},{"a":"2026-12-24T03:00","h":1,"p":null},{"a":"2026-12-24T04:00","h":1,"p":null}]},{"id":"a15","g":"MECHANICAL","t":"Reefer Van Setup, transfer of chemicals, endorsement of desiccant to production","r":"JLL/NESBA/Mech Contractor","n":"Reefer Van Setup & Chemical Transfer","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-23T06:00","h":1,"p":null},{"a":"2026-12-23T07:00","h":1,"p":null},{"a":"2026-12-23T08:00","h":1,"p":null},{"a":"2026-12-23T09:00","h":1,"p":null},{"a":"2026-12-23T10:00","h":1,"p":null},{"a":"2026-12-23T11:00","h":1,"p":null},{"a":"2026-12-23T12:00","h":1,"p":null},{"a":"2026-12-23T13:00","h":1,"p":null},{"a":"2026-12-23T14:00","h":1,"p":null},{"a":"2026-12-23T15:00","h":1,"p":null},{"a":"2026-12-23T16:00","h":1,"p":null},{"a":"2026-12-23T17:00","h":1,"p":null},{"a":"2026-12-23T18:00","h":1,"p":null},{"a":"2026-12-23T19:00","h":1,"p":null},{"a":"2026-12-23T20:00","h":1,"p":null},{"a":"2026-12-23T21:00","h":1,"p":null},{"a":"2026-12-23T22:00","h":1,"p":null},{"a":"2026-12-23T23:00","h":1,"p":null},{"a":"2026-12-24T00:00","h":1,"p":null},{"a":"2026-12-24T01:00","h":1,"p":null},{"a":"2026-12-24T02:00","h":1,"p":null},{"a":"2026-12-24T03:00","h":1,"p":null},{"a":"2026-12-24T04:00","h":1,"p":null},{"a":"2026-12-24T05:00","h":1,"p":null}]},{"id":"a16","g":"MECHANICAL","t":"Cleaning wye-strainer (Raw, CHW, COW)","r":"JLL/NESBA","n":"Cleaning Wye-Strainers","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-24T08:00","h":1,"p":null},{"a":"2026-12-24T09:00","h":1,"p":null},{"a":"2026-12-24T10:00","h":1,"p":null},{"a":"2026-12-24T11:00","h":1,"p":null},{"a":"2026-12-24T12:00","h":1,"p":null},{"a":"2026-12-24T13:00","h":1,"p":null},{"a":"2026-12-24T14:00","h":1,"p":null},{"a":"2026-12-24T15:00","h":1,"p":null},{"a":"2026-12-24T16:00","h":1,"p":null},{"a":"2026-12-24T17:00","h":1,"p":null}]},{"id":"a17","g":"MECHANICAL","t":"Repair of Chemical dosing injection (Condenser water pipe stub-out)","r":"JLL/VACT","n":"Chemical Dosing Injection Repair","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-24T08:00","h":1,"p":null},{"a":"2026-12-24T09:00","h":1,"p":null},{"a":"2026-12-24T10:00","h":1,"p":null},{"a":"2026-12-24T11:00","h":1,"p":null},{"a":"2026-12-24T12:00","h":1,"p":null},{"a":"2026-12-24T13:00","h":1,"p":null},{"a":"2026-12-24T14:00","h":1,"p":null},{"a":"2026-12-24T15:00","h":1,"p":null},{"a":"2026-12-24T16:00","h":1,"p":null},{"a":"2026-12-24T17:00","h":1,"p":null}]},{"id":"a18","g":"MECHANICAL","t":"Repair of CHW Pipe Leak at DDM GF Warehouse","r":"JLL/Mech Contractor","n":"CHW Pipe Leak Repair (DDM GF)","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-24T08:00","h":1,"p":null},{"a":"2026-12-24T09:00","h":1,"p":null},{"a":"2026-12-24T10:00","h":1,"p":null},{"a":"2026-12-24T11:00","h":1,"p":null},{"a":"2026-12-24T12:00","h":1,"p":null},{"a":"2026-12-24T13:00","h":1,"p":null},{"a":"2026-12-24T14:00","h":1,"p":null},{"a":"2026-12-24T15:00","h":1,"p":null},{"a":"2026-12-24T16:00","h":1,"p":null},{"a":"2026-12-24T17:00","h":1,"p":null},{"a":"2026-12-24T18:00","h":1,"p":null},{"a":"2026-12-24T19:00","h":1,"p":null},{"a":"2026-12-24T20:00","h":1,"p":null},{"a":"2026-12-24T21:00","h":1,"p":null},{"a":"2026-12-24T22:00","h":1,"p":null},{"a":"2026-12-24T23:00","h":1,"p":null},{"a":"2026-12-25T00:00","h":1,"p":null},{"a":"2026-12-25T01:00","h":1,"p":null},{"a":"2026-12-25T02:00","h":1,"p":null},{"a":"2026-12-25T03:00","h":1,"p":null},{"a":"2026-12-25T04:00","h":1,"p":null},{"a":"2026-12-25T05:00","h":1,"p":null},{"a":"2026-12-25T06:00","h":1,"p":null},{"a":"2026-12-25T07:00","h":1,"p":null},{"a":"2026-12-25T08:00","h":1,"p":null},{"a":"2026-12-25T09:00","h":1,"p":null},{"a":"2026-12-25T10:00","h":1,"p":null},{"a":"2026-12-25T11:00","h":1,"p":null},{"a":"2026-12-25T12:00","h":1,"p":null},{"a":"2026-12-25T13:00","h":1,"p":null},{"a":"2026-12-25T14:00","h":1,"p":null},{"a":"2026-12-25T15:00","h":1,"p":null},{"a":"2026-12-25T16:00","h":1,"p":null}]},{"id":"a19","g":"MECHANICAL","t":"Replacement of Isolation Valve at DDM-GF-FCU-02","r":"JLL/Mech Contractor","n":"Isolation Valve Replacement (DDM-GF-FCU-02)","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-24T08:00","h":1,"p":null},{"a":"2026-12-24T09:00","h":1,"p":null},{"a":"2026-12-24T10:00","h":1,"p":null},{"a":"2026-12-24T11:00","h":1,"p":null},{"a":"2026-12-24T12:00","h":1,"p":null},{"a":"2026-12-24T13:00","h":1,"p":null},{"a":"2026-12-24T14:00","h":1,"p":null},{"a":"2026-12-24T15:00","h":1,"p":null},{"a":"2026-12-24T16:00","h":1,"p":null},{"a":"2026-12-24T17:00","h":1,"p":null},{"a":"2026-12-24T18:00","h":1,"p":null},{"a":"2026-12-24T19:00","h":1,"p":null},{"a":"2026-12-24T20:00","h":1,"p":null},{"a":"2026-12-24T21:00","h":1,"p":null},{"a":"2026-12-24T22:00","h":1,"p":null},{"a":"2026-12-24T23:00","h":1,"p":null},{"a":"2026-12-25T00:00","h":1,"p":null},{"a":"2026-12-25T01:00","h":1,"p":null},{"a":"2026-12-25T02:00","h":1,"p":null},{"a":"2026-12-25T03:00","h":1,"p":null},{"a":"2026-12-25T04:00","h":1,"p":null},{"a":"2026-12-25T05:00","h":1,"p":null},{"a":"2026-12-25T06:00","h":1,"p":null},{"a":"2026-12-25T07:00","h":1,"p":null},{"a":"2026-12-25T08:00","h":1,"p":null},{"a":"2026-12-25T09:00","h":1,"p":null},{"a":"2026-12-25T10:00","h":1,"p":null},{"a":"2026-12-25T11:00","h":1,"p":null},{"a":"2026-12-25T12:00","h":1,"p":null},{"a":"2026-12-25T13:00","h":1,"p":null},{"a":"2026-12-25T14:00","h":1,"p":null},{"a":"2026-12-25T15:00","h":1,"p":null},{"a":"2026-12-25T16:00","h":1,"p":null}]},{"id":"a20","g":"MECHANICAL","t":"HVAC Ramp-up (Dec 25 night)","r":"JLL","n":"HVAC Ramp-up","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-25T18:00","h":1,"p":null},{"a":"2026-12-25T19:00","h":1,"p":null},{"a":"2026-12-25T20:00","h":1,"p":null},{"a":"2026-12-25T21:00","h":1,"p":null},{"a":"2026-12-25T22:00","h":1,"p":null},{"a":"2026-12-25T23:00","h":1,"p":null}]},{"id":"a21","g":"MECHANICAL","t":"Cleaning of Kitchenhood","r":"JLL/NESBA","n":"Kitchenhood Cleaning","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-25T08:00","h":1,"p":null},{"a":"2026-12-25T09:00","h":1,"p":null},{"a":"2026-12-25T10:00","h":1,"p":null},{"a":"2026-12-25T11:00","h":1,"p":null},{"a":"2026-12-25T12:00","h":1,"p":null},{"a":"2026-12-25T13:00","h":1,"p":null},{"a":"2026-12-25T14:00","h":1,"p":null},{"a":"2026-12-25T15:00","h":1,"p":null},{"a":"2026-12-25T16:00","h":1,"p":null},{"a":"2026-12-25T17:00","h":1,"p":null}]},{"id":"a22","g":"MECHANICAL","t":"TRH Monitoring during Shutdown","r":"JLL","n":"TRH Monitoring","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-23T06:00","h":1,"p":null},{"a":"2026-12-23T07:00","h":1,"p":null},{"a":"2026-12-23T08:00","h":1,"p":null},{"a":"2026-12-23T09:00","h":1,"p":null},{"a":"2026-12-23T10:00","h":1,"p":null},{"a":"2026-12-23T11:00","h":1,"p":null},{"a":"2026-12-23T12:00","h":1,"p":null},{"a":"2026-12-23T13:00","h":1,"p":null},{"a":"2026-12-23T14:00","h":1,"p":null},{"a":"2026-12-23T15:00","h":1,"p":null},{"a":"2026-12-23T16:00","h":1,"p":null},{"a":"2026-12-23T17:00","h":1,"p":null},{"a":"2026-12-23T18:00","h":1,"p":null},{"a":"2026-12-23T19:00","h":1,"p":null},{"a":"2026-12-23T20:00","h":1,"p":null},{"a":"2026-12-23T21:00","h":1,"p":null},{"a":"2026-12-23T22:00","h":1,"p":null},{"a":"2026-12-23T23:00","h":1,"p":null},{"a":"2026-12-24T00:00","h":1,"p":null},{"a":"2026-12-24T01:00","h":1,"p":null},{"a":"2026-12-24T02:00","h":1,"p":null},{"a":"2026-12-24T03:00","h":1,"p":null},{"a":"2026-12-24T04:00","h":1,"p":null},{"a":"2026-12-24T05:00","h":1,"p":null},{"a":"2026-12-24T06:00","h":1,"p":null},{"a":"2026-12-24T07:00","h":1,"p":null},{"a":"2026-12-24T08:00","h":1,"p":null},{"a":"2026-12-24T09:00","h":1,"p":null},{"a":"2026-12-24T10:00","h":1,"p":null},{"a":"2026-12-24T11:00","h":1,"p":null},{"a":"2026-12-24T12:00","h":1,"p":null},{"a":"2026-12-24T13:00","h":1,"p":null},{"a":"2026-12-24T14:00","h":1,"p":null},{"a":"2026-12-24T15:00","h":1,"p":null},{"a":"2026-12-24T16:00","h":1,"p":null},{"a":"2026-12-24T17:00","h":1,"p":null},{"a":"2026-12-24T18:00","h":1,"p":null},{"a":"2026-12-24T19:00","h":1,"p":null},{"a":"2026-12-24T20:00","h":1,"p":null},{"a":"2026-12-24T21:00","h":1,"p":null},{"a":"2026-12-24T22:00","h":1,"p":null},{"a":"2026-12-24T23:00","h":1,"p":null},{"a":"2026-12-25T00:00","h":1,"p":null},{"a":"2026-12-25T01:00","h":1,"p":null},{"a":"2026-12-25T02:00","h":1,"p":null},{"a":"2026-12-25T03:00","h":1,"p":null},{"a":"2026-12-25T04:00","h":1,"p":null},{"a":"2026-12-25T05:00","h":1,"p":null},{"a":"2026-12-25T06:00","h":1,"p":null},{"a":"2026-12-25T07:00","h":1,"p":null},{"a":"2026-12-25T08:00","h":1,"p":null},{"a":"2026-12-25T09:00","h":1,"p":null},{"a":"2026-12-25T10:00","h":1,"p":null},{"a":"2026-12-25T11:00","h":1,"p":null},{"a":"2026-12-25T12:00","h":1,"p":null},{"a":"2026-12-25T13:00","h":1,"p":null},{"a":"2026-12-25T14:00","h":1,"p":null},{"a":"2026-12-25T15:00","h":1,"p":null},{"a":"2026-12-25T16:00","h":1,"p":null},{"a":"2026-12-25T17:00","h":1,"p":null},{"a":"2026-12-25T18:00","h":1,"p":null},{"a":"2026-12-25T19:00","h":1,"p":null},{"a":"2026-12-25T20:00","h":1,"p":null},{"a":"2026-12-25T21:00","h":1,"p":null},{"a":"2026-12-25T22:00","h":1,"p":null},{"a":"2026-12-25T23:00","h":1,"p":null}]},{"id":"a23","g":"MECHANICAL","t":"Re-Insulation of LB-L2-MAU1 and LB-L2-AHU1","r":"JLL/Mech Contractor","n":"Re-Insulation LB-L2 MAU1 & AHU1","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-23T06:00","h":1,"p":null},{"a":"2026-12-23T07:00","h":1,"p":null},{"a":"2026-12-23T08:00","h":1,"p":null},{"a":"2026-12-23T09:00","h":1,"p":null},{"a":"2026-12-23T10:00","h":1,"p":null},{"a":"2026-12-23T11:00","h":1,"p":null},{"a":"2026-12-23T12:00","h":1,"p":null},{"a":"2026-12-23T13:00","h":1,"p":null},{"a":"2026-12-23T14:00","h":1,"p":null},{"a":"2026-12-23T15:00","h":1,"p":null},{"a":"2026-12-23T16:00","h":1,"p":null},{"a":"2026-12-23T17:00","h":1,"p":null},{"a":"2026-12-23T18:00","h":1,"p":null},{"a":"2026-12-23T19:00","h":1,"p":null},{"a":"2026-12-23T20:00","h":1,"p":null},{"a":"2026-12-23T21:00","h":1,"p":null},{"a":"2026-12-23T22:00","h":1,"p":null},{"a":"2026-12-23T23:00","h":1,"p":null},{"a":"2026-12-24T00:00","h":1,"p":null},{"a":"2026-12-24T01:00","h":1,"p":null},{"a":"2026-12-24T02:00","h":1,"p":null},{"a":"2026-12-24T03:00","h":1,"p":null},{"a":"2026-12-24T04:00","h":1,"p":null},{"a":"2026-12-24T05:00","h":1,"p":null},{"a":"2026-12-24T06:00","h":1,"p":null},{"a":"2026-12-24T07:00","h":1,"p":null},{"a":"2026-12-24T08:00","h":1,"p":null},{"a":"2026-12-24T09:00","h":1,"p":null},{"a":"2026-12-24T10:00","h":1,"p":null},{"a":"2026-12-24T11:00","h":1,"p":null},{"a":"2026-12-24T12:00","h":1,"p":null},{"a":"2026-12-24T13:00","h":1,"p":null},{"a":"2026-12-24T14:00","h":1,"p":null},{"a":"2026-12-24T15:00","h":1,"p":null},{"a":"2026-12-24T16:00","h":1,"p":null},{"a":"2026-12-24T17:00","h":1,"p":null},{"a":"2026-12-24T18:00","h":1,"p":null},{"a":"2026-12-24T19:00","h":1,"p":null},{"a":"2026-12-24T20:00","h":1,"p":null},{"a":"2026-12-24T21:00","h":1,"p":null},{"a":"2026-12-24T22:00","h":1,"p":null},{"a":"2026-12-24T23:00","h":1,"p":null},{"a":"2026-12-25T00:00","h":1,"p":null},{"a":"2026-12-25T01:00","h":1,"p":null},{"a":"2026-12-25T02:00","h":1,"p":null},{"a":"2026-12-25T03:00","h":1,"p":null},{"a":"2026-12-25T04:00","h":1,"p":null},{"a":"2026-12-25T05:00","h":1,"p":null},{"a":"2026-12-25T06:00","h":1,"p":null},{"a":"2026-12-25T07:00","h":1,"p":null},{"a":"2026-12-25T08:00","h":1,"p":null},{"a":"2026-12-25T09:00","h":1,"p":null},{"a":"2026-12-25T10:00","h":1,"p":null},{"a":"2026-12-25T11:00","h":1,"p":null},{"a":"2026-12-25T12:00","h":1,"p":null},{"a":"2026-12-25T13:00","h":1,"p":null},{"a":"2026-12-25T14:00","h":1,"p":null},{"a":"2026-12-25T15:00","h":1,"p":null},{"a":"2026-12-25T16:00","h":1,"p":null},{"a":"2026-12-25T17:00","h":1,"p":null},{"a":"2026-12-25T18:00","h":1,"p":null},{"a":"2026-12-25T19:00","h":1,"p":null},{"a":"2026-12-25T20:00","h":1,"p":null},{"a":"2026-12-25T21:00","h":1,"p":null},{"a":"2026-12-25T22:00","h":1,"p":null},{"a":"2026-12-25T23:00","h":1,"p":null}]},{"id":"a25","g":"UTILITIES","t":"HVAC Supply","r":"JLL","n":"HVAC Supply","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-24T06:00","h":1,"p":null},{"a":"2026-12-24T07:00","h":1,"p":null},{"a":"2026-12-24T08:00","h":1,"p":null},{"a":"2026-12-24T09:00","h":1,"p":null},{"a":"2026-12-24T10:00","h":1,"p":null},{"a":"2026-12-24T11:00","h":1,"p":null},{"a":"2026-12-24T12:00","h":1,"p":null},{"a":"2026-12-24T13:00","h":1,"p":null},{"a":"2026-12-24T14:00","h":1,"p":null},{"a":"2026-12-24T15:00","h":1,"p":null},{"a":"2026-12-24T16:00","h":1,"p":null},{"a":"2026-12-24T17:00","h":1,"p":null},{"a":"2026-12-24T18:00","h":1,"p":null},{"a":"2026-12-24T19:00","h":1,"p":null},{"a":"2026-12-24T20:00","h":1,"p":null},{"a":"2026-12-24T21:00","h":1,"p":null},{"a":"2026-12-24T22:00","h":1,"p":null},{"a":"2026-12-24T23:00","h":1,"p":null},{"a":"2026-12-25T00:00","h":1,"p":null},{"a":"2026-12-25T01:00","h":1,"p":null},{"a":"2026-12-25T02:00","h":1,"p":null},{"a":"2026-12-25T03:00","h":1,"p":null},{"a":"2026-12-25T04:00","h":1,"p":null},{"a":"2026-12-25T05:00","h":1,"p":null},{"a":"2026-12-25T06:00","h":1,"p":null},{"a":"2026-12-25T07:00","h":1,"p":null},{"a":"2026-12-25T08:00","h":1,"p":null},{"a":"2026-12-25T09:00","h":1,"p":null},{"a":"2026-12-25T10:00","h":1,"p":null},{"a":"2026-12-25T11:00","h":1,"p":null},{"a":"2026-12-25T12:00","h":1,"p":null},{"a":"2026-12-25T13:00","h":1,"p":null},{"a":"2026-12-25T14:00","h":1,"p":null},{"a":"2026-12-25T15:00","h":1,"p":null},{"a":"2026-12-25T16:00","h":1,"p":null},{"a":"2026-12-25T17:00","h":1,"p":null},{"a":"2026-12-25T18:00","h":1,"p":null},{"a":"2026-12-25T19:00","h":1,"p":null},{"a":"2026-12-25T20:00","h":1,"p":null},{"a":"2026-12-25T21:00","h":1,"p":null},{"a":"2026-12-25T22:00","h":1,"p":null}]},{"id":"a26","g":"UTILITIES","t":"Power Supply","r":"JLL","n":"Power Supply","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-24T06:00","h":1,"p":null},{"a":"2026-12-24T07:00","h":1,"p":null},{"a":"2026-12-24T08:00","h":1,"p":null},{"a":"2026-12-24T09:00","h":1,"p":null},{"a":"2026-12-24T10:00","h":1,"p":null},{"a":"2026-12-24T11:00","h":1,"p":null},{"a":"2026-12-24T12:00","h":1,"p":null},{"a":"2026-12-24T13:00","h":1,"p":null},{"a":"2026-12-24T14:00","h":1,"p":null},{"a":"2026-12-24T15:00","h":1,"p":null},{"a":"2026-12-24T16:00","h":1,"p":null},{"a":"2026-12-24T17:00","h":1,"p":null},{"a":"2026-12-24T18:00","h":1,"p":null},{"a":"2026-12-24T19:00","h":1,"p":null},{"a":"2026-12-24T20:00","h":1,"p":null},{"a":"2026-12-24T21:00","h":1,"p":null},{"a":"2026-12-24T22:00","h":1,"p":null},{"a":"2026-12-25T07:00","h":1,"p":null},{"a":"2026-12-25T08:00","h":1,"p":null},{"a":"2026-12-25T09:00","h":1,"p":null},{"a":"2026-12-25T10:00","h":1,"p":null},{"a":"2026-12-25T11:00","h":1,"p":null},{"a":"2026-12-25T12:00","h":1,"p":null},{"a":"2026-12-25T13:00","h":1,"p":null},{"a":"2026-12-25T14:00","h":1,"p":null},{"a":"2026-12-25T15:00","h":1,"p":null},{"a":"2026-12-25T16:00","h":1,"p":null},{"a":"2026-12-25T17:00","h":1,"p":null},{"a":"2026-12-25T18:00","h":1,"p":null},{"a":"2026-12-25T19:00","h":1,"p":null}]},{"id":"a27","g":"UTILITIES","t":"CDA Supply","r":"JLL","n":"CDA Supply","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-24T06:00","h":1,"p":null},{"a":"2026-12-24T07:00","h":1,"p":null},{"a":"2026-12-24T08:00","h":1,"p":null},{"a":"2026-12-24T09:00","h":1,"p":null},{"a":"2026-12-24T10:00","h":1,"p":null},{"a":"2026-12-24T11:00","h":1,"p":null},{"a":"2026-12-24T12:00","h":1,"p":null},{"a":"2026-12-24T13:00","h":1,"p":null},{"a":"2026-12-24T14:00","h":1,"p":null},{"a":"2026-12-24T15:00","h":1,"p":null},{"a":"2026-12-24T16:00","h":1,"p":null},{"a":"2026-12-24T17:00","h":1,"p":null},{"a":"2026-12-24T18:00","h":1,"p":null},{"a":"2026-12-24T19:00","h":1,"p":null},{"a":"2026-12-24T20:00","h":1,"p":null},{"a":"2026-12-24T21:00","h":1,"p":null},{"a":"2026-12-24T22:00","h":1,"p":null},{"a":"2026-12-24T23:00","h":1,"p":null},{"a":"2026-12-25T00:00","h":1,"p":null},{"a":"2026-12-25T01:00","h":1,"p":null},{"a":"2026-12-25T02:00","h":1,"p":null},{"a":"2026-12-25T03:00","h":1,"p":null},{"a":"2026-12-25T04:00","h":1,"p":null},{"a":"2026-12-25T05:00","h":1,"p":null},{"a":"2026-12-25T06:00","h":1,"p":null},{"a":"2026-12-25T07:00","h":1,"p":null},{"a":"2026-12-25T08:00","h":1,"p":null},{"a":"2026-12-25T09:00","h":1,"p":null},{"a":"2026-12-25T10:00","h":1,"p":null},{"a":"2026-12-25T11:00","h":1,"p":null},{"a":"2026-12-25T12:00","h":1,"p":null},{"a":"2026-12-25T13:00","h":1,"p":null},{"a":"2026-12-25T14:00","h":1,"p":null},{"a":"2026-12-25T15:00","h":1,"p":null},{"a":"2026-12-25T16:00","h":1,"p":null},{"a":"2026-12-25T17:00","h":1,"p":null},{"a":"2026-12-25T18:00","h":1,"p":null},{"a":"2026-12-25T19:00","h":1,"p":null},{"a":"2026-12-25T20:00","h":1,"p":null},{"a":"2026-12-25T21:00","h":1,"p":null},{"a":"2026-12-25T22:00","h":1,"p":null},{"a":"2026-12-25T23:00","h":1,"p":null}]},{"id":"a28","g":"UTILITIES","t":"Water Supply","r":"JLL","n":"Water Supply","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-24T06:00","h":1,"p":null},{"a":"2026-12-24T07:00","h":1,"p":null},{"a":"2026-12-24T08:00","h":1,"p":null},{"a":"2026-12-24T09:00","h":1,"p":null},{"a":"2026-12-24T10:00","h":1,"p":null},{"a":"2026-12-24T11:00","h":1,"p":null},{"a":"2026-12-24T12:00","h":1,"p":null},{"a":"2026-12-24T13:00","h":1,"p":null},{"a":"2026-12-24T14:00","h":1,"p":null},{"a":"2026-12-24T15:00","h":1,"p":null},{"a":"2026-12-24T16:00","h":1,"p":null},{"a":"2026-12-24T17:00","h":1,"p":null},{"a":"2026-12-24T18:00","h":1,"p":null},{"a":"2026-12-24T19:00","h":1,"p":null},{"a":"2026-12-24T20:00","h":1,"p":null},{"a":"2026-12-24T21:00","h":1,"p":null},{"a":"2026-12-24T22:00","h":1,"p":null},{"a":"2026-12-25T07:00","h":1,"p":null},{"a":"2026-12-25T08:00","h":1,"p":null},{"a":"2026-12-25T09:00","h":1,"p":null},{"a":"2026-12-25T10:00","h":1,"p":null},{"a":"2026-12-25T11:00","h":1,"p":null},{"a":"2026-12-25T12:00","h":1,"p":null},{"a":"2026-12-25T13:00","h":1,"p":null},{"a":"2026-12-25T14:00","h":1,"p":null},{"a":"2026-12-25T15:00","h":1,"p":null},{"a":"2026-12-25T16:00","h":1,"p":null},{"a":"2026-12-25T17:00","h":1,"p":null},{"a":"2026-12-25T18:00","h":1,"p":null},{"a":"2026-12-25T19:00","h":1,"p":null}]},{"id":"a29","g":"UTILITIES","t":"FDAS (if temporary power station not provided)","r":"JLL","n":"FDAS","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-24T06:00","h":1,"p":null},{"a":"2026-12-24T07:00","h":1,"p":null},{"a":"2026-12-24T08:00","h":1,"p":null},{"a":"2026-12-24T09:00","h":1,"p":null},{"a":"2026-12-24T10:00","h":1,"p":null},{"a":"2026-12-24T11:00","h":1,"p":null},{"a":"2026-12-24T12:00","h":1,"p":null},{"a":"2026-12-24T13:00","h":1,"p":null},{"a":"2026-12-24T14:00","h":1,"p":null},{"a":"2026-12-24T15:00","h":1,"p":null},{"a":"2026-12-24T16:00","h":1,"p":null},{"a":"2026-12-24T17:00","h":1,"p":null},{"a":"2026-12-24T18:00","h":1,"p":null},{"a":"2026-12-24T19:00","h":1,"p":null},{"a":"2026-12-24T20:00","h":1,"p":null},{"a":"2026-12-24T21:00","h":1,"p":null},{"a":"2026-12-24T22:00","h":1,"p":null},{"a":"2026-12-24T23:00","h":1,"p":null},{"a":"2026-12-25T00:00","h":1,"p":null},{"a":"2026-12-25T01:00","h":1,"p":null},{"a":"2026-12-25T02:00","h":1,"p":null},{"a":"2026-12-25T03:00","h":1,"p":null},{"a":"2026-12-25T04:00","h":1,"p":null},{"a":"2026-12-25T05:00","h":1,"p":null},{"a":"2026-12-25T06:00","h":1,"p":null},{"a":"2026-12-25T07:00","h":1,"p":null},{"a":"2026-12-25T08:00","h":1,"p":null},{"a":"2026-12-25T09:00","h":1,"p":null},{"a":"2026-12-25T10:00","h":1,"p":null},{"a":"2026-12-25T11:00","h":1,"p":null},{"a":"2026-12-25T12:00","h":1,"p":null},{"a":"2026-12-25T13:00","h":1,"p":null},{"a":"2026-12-25T14:00","h":1,"p":null},{"a":"2026-12-25T15:00","h":1,"p":null},{"a":"2026-12-25T16:00","h":1,"p":null},{"a":"2026-12-25T17:00","h":1,"p":null},{"a":"2026-12-25T18:00","h":1,"p":null},{"a":"2026-12-25T19:00","h":1,"p":null}]},{"id":"a30","g":"UTILITIES","t":"IT/Security","r":"TBC","n":"IT / Security","c":"","m":"","d":0,"da":0,"ph":[],"s":[{"a":"2026-12-24T06:00","h":1,"p":null},{"a":"2026-12-24T07:00","h":1,"p":null},{"a":"2026-12-24T08:00","h":1,"p":null},{"a":"2026-12-24T09:00","h":1,"p":null},{"a":"2026-12-24T10:00","h":1,"p":null},{"a":"2026-12-24T11:00","h":1,"p":null},{"a":"2026-12-24T12:00","h":1,"p":null},{"a":"2026-12-24T13:00","h":1,"p":null},{"a":"2026-12-24T14:00","h":1,"p":null},{"a":"2026-12-24T15:00","h":1,"p":null},{"a":"2026-12-24T16:00","h":1,"p":null},{"a":"2026-12-24T17:00","h":1,"p":null},{"a":"2026-12-24T18:00","h":1,"p":null},{"a":"2026-12-24T19:00","h":1,"p":null},{"a":"2026-12-24T20:00","h":1,"p":null},{"a":"2026-12-24T21:00","h":1,"p":null},{"a":"2026-12-24T22:00","h":1,"p":null},{"a":"2026-12-25T07:00","h":1,"p":null},{"a":"2026-12-25T08:00","h":1,"p":null},{"a":"2026-12-25T09:00","h":1,"p":null},{"a":"2026-12-25T10:00","h":1,"p":null},{"a":"2026-12-25T11:00","h":1,"p":null},{"a":"2026-12-25T12:00","h":1,"p":null},{"a":"2026-12-25T13:00","h":1,"p":null},{"a":"2026-12-25T14:00","h":1,"p":null},{"a":"2026-12-25T15:00","h":1,"p":null},{"a":"2026-12-25T16:00","h":1,"p":null},{"a":"2026-12-25T17:00","h":1,"p":null},{"a":"2026-12-25T18:00","h":1,"p":null},{"a":"2026-12-25T19:00","h":1,"p":null}]}]};
+const API="/.netlify/functions/data",PH="/.netlify/functions/photo",H=36e5;
+const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],DY=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,"0");
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const T=s=>new Date(s).getTime();
+const toL=ms=>{const d=new Date(ms);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes())};
+const fmt=ms=>{const d=new Date(ms);return DY[d.getDay()]+" "+d.getDate()+" "+MO[d.getMonth()]+" "+d.getFullYear()+", "+pad(d.getHours())+":"+pad(d.getMinutes())};
+const sh=ms=>{const d=new Date(ms);return d.getDate()+" "+MO[d.getMonth()]+" "+pad(d.getHours())+":"+pad(d.getMinutes())};
+const uid=()=>"a"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const clamp=v=>Math.max(0,Math.min(100,v));
+const col=p=>p<=0?"var(--bad)":p<=50?"var(--wn)":"var(--ok)";
+const srt=a=>a.s.sort((x,y)=>T(x.a)-T(y.a));
+function norm(s){s=s&&typeof s==="object"?s:{};
+ s.title=s.title||"PTC Annual Shutdown Progress Tracker";s.by=s.by||"";s.remarks=s.remarks||"";s.comment=s.comment||"";s.weights=s.weights&&typeof s.weights==="object"?s.weights:{};
+ s.acts=(Array.isArray(s.acts)?s.acts:[]).map(a=>({id:String(a.id||uid()).replace(/[^\w-]/g,""),g:String(a.g||"OTHER"),t:String(a.t||"Untitled"),r:String(a.r||""),n:String(a.n||""),c:String(a.c||""),m:String(a.m||""),d:+a.d||0,da:a.da?1:0,
+  ph:(Array.isArray(a.ph)?a.ph:[]).filter(x=>/^[\w-]{1,40}$/.test(x)),
+  s:(Array.isArray(a.s)?a.s:[]).map(x=>({a:String(x.a),h:+x.h>0?+x.h:1,p:x.p==null||x.p===""?null:clamp(+x.p||0)})).filter(x=>!isNaN(T(x.a)))}));
+ s.acts.forEach(srt);return s}
+
+let S=norm(JSON.parse(JSON.stringify(SEED))),READY=false,ERR="",RO=true,PIN="",TS=0,filter="ALL",tab="a",TO,DT,NEEDR=false;
+const editing=new Set();
+try{PIN=localStorage.getItem("ptc_pin")||"";const c=JSON.parse(localStorage.getItem("ptc_cache")||"null");if(c&&c.s){S=norm(c.s);TS=c.ts||0;READY=true}}catch(e){}
+const sv_=t=>{$("svs").textContent=t};
+
+/* ---------- calculations ---------- */
+const groups=()=>[...new Set(S.acts.map(a=>a.g))];
+const ord=()=>groups().flatMap(g=>S.acts.filter(a=>a.g===g));
+function calc(a,now){const sl=a.s.map(x=>({s:T(x.a),e:T(x.a)+x.h*H,p:x.p}));let cur=0,ap=0;
+ sl.forEach(x=>{if(x.p!=null)cur=x.p;ap+=Math.max(0,Math.min(1,(now-x.s)/(x.e-x.s)))*100});
+ const c=sl.length;return{c,pct:a.d?100:Math.min(100,cur),plan:c?ap/c:0,start:c?sl[0].s:0,end:c?Math.max(...sl.map(x=>x.e)):0}}
+function stats(now,all){const G=all||filter==="ALL"?null:filter,cs={};
+ S.acts.forEach(a=>{const k=a._=calc(a,now);if(!k.c)return;const o=cs[a.g]||(cs[a.g]={s:0,p:0,c:0});o.s+=k.pct*k.c;o.p+=k.plan*k.c;o.c+=k.c});
+ let ws=0,as=0,ps=0;Object.keys(cs).forEach(g=>{if(G&&g!==G)return;const w=S.weights[g]==null?5:+S.weights[g]||0,o=cs[g];ws+=w;as+=w*o.s/o.c;ps+=w*o.p/o.c});
+ return{all:ws?as/ws:0,plan:ws?ps/ws:0}}
+function auto(a,now){now=now||Date.now();const k=a._||calc(a,now),done=!!a.d||k.pct>=100;
+ if(done){if(!a.d||!k.c)return"Congrats! The activity is completed.";const df=a.d-k.end;return df<-H?"Congrats! The activity was completed ahead of time.":df<=H?"Congrats! The activity was completed on time.":"The activity is completed, but later than planned."}
+ if(!k.c)return"Schedule not set yet.";
+ if(now<k.start&&k.pct<=0)return"Not yet started. Scheduled to begin "+fmt(k.start)+".";
+ if(now>k.end)return"Past the planned end time and still ongoing. Needs attention.";
+ const g=k.pct-k.plan;return g>=5?"The activity is ongoing and ahead of schedule.":g>=-5?"The activity is ongoing, showing good progress and on schedule.":"The activity is ongoing but behind schedule."}
+const cmt=a=>a.c.trim()||auto(a);
+function autoAll(st){if(st.all>=99.95)return"Congrats! All shutdown activities are completed.";if(st.plan<=0&&st.all<=0)return"The shutdown has not started yet.";const g=st.all-st.plan;return g>=2?"Overall progress is ahead of schedule.":g>=-2?"Overall progress is on schedule.":"Overall progress is behind schedule."}
+
+/* ---------- rendering ---------- */
+function head(){const now=Date.now(),st=stats(now),al=stats(now,true);
+ $("ttl").textContent=S.title;document.title=S.title+" - Live Updates";$("ocm").textContent=S.comment.trim()||autoAll(al);
+ const g=$("grm");g.hidden=!S.remarks.trim();g.textContent=S.remarks;
+ $("asof").textContent=fmt(now);$("tot").textContent=st.all.toFixed(1)+"%";
+ $("lbl").textContent=filter==="ALL"?"total completion":filter+" completion";
+ $("bar").style.width=st.all+"%";$("plan").style.left=Math.min(99.5,st.plan)+"%";$("pl").textContent=st.plan.toFixed(1)+"%";
+ const d=st.all-st.plan,e=$("gap");e.textContent=(d>=0?"Ahead by ":"Behind by ")+Math.abs(d).toFixed(1)+" pts";e.style.color=d>=0?"var(--ok)":"var(--bad)";
+ $("by").textContent=S.by?"Prepared by: "+S.by:"";return now}
+function ch(a,n){const k=a._,done=!!a.d||k.pct>=100,has=k.c>0||done,p=has?Math.min(100,k.pct):0;
+ return `<div class="t"><span>${n}. ${esc(a.t)}</span><em style="color:${has?col(p):"var(--mu)"}">${has?Math.round(p)+"%":"N/A"}</em></div>`
+ +(done?`<div class="dn">✔ Completed${a.d?" as of "+esc(fmt(a.d)):""}</div>`:"")
+ +`<div class="cm">${esc(cmt(a))}</div>`+(a.r?`<div class="rs">${esc(a.r)}</div>`:"")
+ +`<div class="bar"><i style="width:${p}%"></i></div>`+(a.m.trim()?`<div class="rm"><b>Remarks:</b> ${esc(a.m)}</div>`:"")}
+const phs=a=>a.ph.length?`<div class="ph">${a.ph.map(id=>`<span class="th"><img loading="lazy" decoding="async" alt="Photo" data-ph="1" src="${PH}?id=${id}"><button class="own x" data-x="delph" data-p="${id}" aria-label="Delete photo">✕</button></span>`).join("")}</div>`:"";
+function editor(a){return `<div class="ed">
+<label>Activity title<input data-k="t" value="${esc(a.t)}"></label>
+<label>Short name for dashboard image (optional)<input data-k="n" maxlength="60" value="${esc(a.n)}"></label>
+<label>Group<input data-k="g" list="gl" value="${esc(a.g)}"></label>
+<label>Responsible<input data-k="r" value="${esc(a.r)}"></label>
+<label>Short comment (blank = automatic)<input data-k="c" value="${esc(a.c)}" placeholder="${esc(auto(a))}"></label>
+<label>Remarks (visible to visitors)<textarea data-k="m" rows="3">${esc(a.m)}</textarea></label>
+<button data-x="done">${a.d?"Reopen activity":"✔ Mark activity 100% complete"}</button>
+${a.d?`<label>Completed at<input type="datetime-local" data-k="d" value="${toL(a.d)}"></label>`:""}
+<div class="qk"><input type="number" inputmode="decimal" min="0" max="100" placeholder="%" data-q><button data-x="qk">Set % for current hour</button></div>
+<div class="slots">${a.s.length?a.s.map((x,i)=>`<div class="slot" data-i="${i}"><label>Start<input type="datetime-local" data-f="a" value="${esc(x.a)}"></label><div class="r3"><label>Hours<input type="number" inputmode="decimal" step="any" min="0.25" data-f="h" value="${x.h}"></label><label>% done so far<input type="number" inputmode="decimal" min="0" max="100" data-f="p" value="${x.p==null?"":x.p}"></label><button data-x="delslot" aria-label="Remove this hour">✕</button></div></div>`).join(""):`<div class="note">No hours yet. Add one below.</div>`}</div>
+<div class="two"><button data-x="addslot">+ Add hour</button><button data-x="addday">+ Add day</button></div>
+<button class="dg" data-x="delact">Remove this activity</button></div>`}
+function card(a,n){const ed=editing.has(a.id);
+ return `<div class="card" id="c${a.id}" data-id="${a.id}"><div class="ch">${ch(a,n)}</div><div class="phw">${phs(a)}</div><div class="own row2"><button data-x="edit">${ed?"Close editor":"Edit"}</button><label class="btn" style="margin:0;color:var(--tx)">+ Photo<input type="file" accept="image/*" multiple hidden data-x="up"></label></div>${ed?editor(a):""}</div>`}
+function chips(){const gs=groups();if(filter!=="ALL"&&!gs.includes(filter))filter="ALL";
+ $("chips").innerHTML=["ALL",...gs].map(f=>`<button class="${f===filter?"on":""}" data-f="${esc(f)}">${f==="ALL"?"All":esc(f)}</button>`).join("")}
+function render(){const L=$("list");
+ if(!READY){head();L.innerHTML=`<div class="note">${ERR?esc(ERR)+' <button id="retry">Retry</button>':"Loading…"}</div>`;return}
+ head();chips();$("gl").innerHTML=groups().map(g=>`<option value="${esc(g)}">`).join("");
+ const all=ord();let h="";
+ groups().filter(g=>filter==="ALL"||g===filter).forEach(g=>{h+=`<div class="grp">${esc(g)}</div>`;all.filter(a=>a.g===g).forEach(a=>{h+=card(a,all.indexOf(a)+1)})});
+ L.innerHTML=h||`<div class="note">No activities yet.</div>`;
+ if(tab==="s")setForm();if(tab==="d")dash()}
+function part(){if(!READY)return;head();const all=ord();S.acts.forEach(a=>{const e=document.querySelector("#c"+a.id+" .ch");if(e)e.innerHTML=ch(a,all.indexOf(a)+1)})}
+
+/* ---------- settings tab ---------- */
+function setForm(){const al=stats(Date.now(),true);
+ $("vs").innerHTML=`<div class="card"><b>Page settings</b>
+<label>Page title<input data-s="title" value="${esc(S.title)}"></label>
+<label>Prepared by<input data-s="by" value="${esc(S.by)}"></label>
+<label>Overall remarks (visible to everyone)<textarea data-s="remarks" rows="3">${esc(S.remarks)}</textarea></label>
+<label>Overall comment under the title (blank = automatic)<input data-s="comment" value="${esc(S.comment)}" placeholder="${esc(autoAll(al))}"></label>
+<div class="grp" style="margin-top:14px">GROUP WEIGHTS IN TOTAL % (any numbers, they are compared with each other)</div>
+${groups().map(g=>`<label>${esc(g)}<input type="number" inputmode="decimal" min="0" data-w="${esc(g)}" value="${S.weights[g]==null?5:S.weights[g]}"></label>`).join("")}
+<button id="rst" class="dg" style="width:100%;margin-top:16px;border-color:var(--bad);color:var(--bad)">Reset all progress to zero</button></div>`}
+
+/* ---------- tabs ---------- */
+function show(t){tab=t;document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+ $("va").hidden=t!=="a";$("vd").hidden=t!=="d";$("vs").hidden=t!=="s";if(t==="d")dash();if(t==="s")setForm()}
+
+/* ---------- dashboard image ---------- */
+const F="-apple-system,'Segoe UI',Roboto,Arial,sans-serif";
+function ring(x,cx,cy,r,lw,p,c,track,txt,fs,tc){x.lineWidth=lw;x.lineCap="round";x.strokeStyle=track;x.beginPath();x.arc(cx,cy,r,0,7);x.stroke();if(p>0){x.strokeStyle=c;x.beginPath();x.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.min(p,100)/100*2*Math.PI);x.stroke()}x.fillStyle=tc;x.font="700 "+fs+"px "+F;x.textAlign="center";x.textBaseline="middle";x.fillText(txt,cx,cy)}
+function wrap(x,t,cx,y,mw,lh,ml){let l="",ls=[];String(t).split(" ").forEach(s=>{const tt=l?l+" "+s:s;if(x.measureText(tt).width>mw&&l){ls.push(l);l=s}else l=tt});ls.push(l);
+ if(ls.length>ml){ls=ls.slice(0,ml);let q=ls[ml-1];while(q&&x.measureText(q+"…").width>mw)q=q.slice(0,-1);ls[ml-1]=q+"…"}ls.forEach((s,k)=>x.fillText(s,cx,y+k*lh))}
+function draw(){const now=Date.now(),st=stats(now,true),W=1080,cols=7,cw=W/cols,rowH=185,y0=360,G=groups();
+ let Ht=y0+80;G.forEach(g=>{Ht+=62+Math.ceil(S.acts.filter(a=>a.g===g).length/cols)*rowH});
+ const c=document.createElement("canvas");c.width=W;c.height=Ht;const x=c.getContext("2d");
+ x.fillStyle="#f4f5f7";x.fillRect(0,0,W,Ht);x.fillStyle="#12326b";x.fillRect(0,0,W,332);
+ x.textAlign="left";x.textBaseline="alphabetic";x.fillStyle="#fff";x.font="800 36px "+F;wrap(x,S.title,50,64,640,44,3);
+ x.fillStyle="#4ade80";x.font="800 27px "+F;x.fillText("LIVE UPDATES",50,204);
+ x.fillStyle="#fff";x.font="600 26px "+F;x.fillText("As of "+fmt(now),50,246);
+ x.font="500 25px "+F;x.fillStyle="#c7d6f5";x.fillText("Planned by now: "+st.plan.toFixed(1)+"%",50,284);
+ x.fillStyle=st.all>=st.plan?"#4ade80":"#ff9b9b";x.fillText((st.all>=st.plan?"Ahead by ":"Behind by ")+Math.abs(st.all-st.plan).toFixed(1)+" pts",50,318);
+ ring(x,W-230,160,112,32,st.all,"#4ade80","rgba(255,255,255,.22)",st.all.toFixed(1)+"%",50,"#fff");
+ x.font="600 24px "+F;x.fillStyle="#c7d6f5";x.textBaseline="middle";x.textAlign="center";x.fillText("TOTAL",W-230,212);
+ let y=y0;G.forEach(g=>{const L=S.acts.filter(a=>a.g===g);
+  x.textAlign="left";x.textBaseline="alphabetic";x.fillStyle="#12326b";x.font="800 28px "+F;x.fillText(g,40,y+32);x.fillStyle="#d0d5dd";x.fillRect(40,y+44,W-80,2);y+=62;
+  L.forEach((a,k)=>{const k2=a._,done=!!a.d||k2.pct>=100,has=k2.c>0||done,p=has?Math.min(100,k2.pct):0,cx=(k%cols)*cw+cw/2,cy=y+Math.floor(k/cols)*rowH+58;
+   const gc=!has?"#98a2b3":p<=0?"#d64545":p<=50?"#d99a00":"#1a9d5c";
+   ring(x,cx,cy,43,12,p,gc,"#e2e5ea",has?Math.round(p)+"%":"N/A",p>=100?25:has?22:18,gc);
+   x.fillStyle="#1b1f24";x.font="600 16px "+F;x.textBaseline="alphabetic";wrap(x,a.n||a.t,cx,cy+80,cw-12,19,3)});
+  y+=Math.ceil(L.length/cols)*rowH});
+ if(S.by){x.textAlign="center";x.textBaseline="alphabetic";x.fillStyle="#1b1f24";x.font="700 22px "+F;x.fillText("Prepared by: "+S.by,W/2,Ht-38)}
+ return c}
+let FILE=null,OU="";
+const LINK=location.origin+"/";
+function dash(){stats(Date.now(),true);const c=draw();c.toBlob(b=>{if(!b)return;FILE=new File([b],"shutdown-progress.jpg",{type:"image/jpeg"});if(OU)URL.revokeObjectURL(OU);OU=URL.createObjectURL(b);$("dimg").src=OU},"image/jpeg",.88)}
+const cap=()=>{const st=stats(Date.now(),true);return S.title+"\n\nAs of "+fmt(Date.now())+"\nTotal Progress: "+st.all.toFixed(1)+"%\n\nFor live status breakdown, click the link below:\nLink: "+LINK+"?u="+Date.now().toString(36)+"\n\nThank you and be safe!"};
+function saveImg(){if(!OU)return;const a=document.createElement("a");a.href=OU;a.download="shutdown-progress.jpg";document.body.appendChild(a);a.click();a.remove()}
+$("shr").onclick=async()=>{const t=cap();
+ try{if(FILE&&navigator.canShare&&navigator.canShare({files:[FILE]})){await navigator.share({files:[FILE],text:t});return}}catch(e){if(e&&e.name==="AbortError")return}
+ saveImg();$("hint").textContent="Image saved. Opening WhatsApp: attach the saved image there.";window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")};
+$("sv").onclick=saveImg;
+$("cp").onclick=()=>{const t=cap();try{navigator.clipboard.writeText(t)}catch(e){}$("cp").textContent="Copied ✔";setTimeout(()=>$("cp").textContent="Copy message",1500)};
+function upDash(){if(RO)return;stats(Date.now(),true);draw().toBlob(b=>{if(b)fetch(PH+"?id=dashboard",{method:"POST",headers:{"x-edit-pin":PIN,"content-type":"image/jpeg"},body:b}).catch(()=>{})},"image/jpeg",.8)}
+
+/* ---------- saving ---------- */
+function dirty(){clearTimeout(TO);TO=setTimeout(push,900);sv_("Unsaved changes…")}
+function push(){clearTimeout(TO);sv_("Saving…");
+ fetch(API,{method:"POST",headers:{"Content-Type":"application/json","x-edit-pin":PIN},body:JSON.stringify({s:S})})
+ .then(r=>{if(r.ok){sv_("Saved ✔ live");clearTimeout(DT);DT=setTimeout(upDash,4000)}else sv_(r.status===401?"Wrong PIN, log in again":"Not saved ("+r.status+")")})
+ .catch(()=>sv_("Offline, not saved yet"))}
+function sync(a){const pc=calc(a,Date.now());const lastp=pc.pct;
+ if(lastp>=100&&!a.d&&a.s.length){a.d=Date.now();a.da=1;NEEDR=true}
+ else if(lastp<100&&a.d&&a.da){a.d=0;a.da=0;NEEDR=true}}
+async function squash(file){let bm;
+ try{bm=await createImageBitmap(file,{imageOrientation:"from-image"})}catch(e){bm=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(file)})}
+ const w=bm.width||bm.naturalWidth,h=bm.height||bm.naturalHeight,k=Math.min(1,1000/Math.max(w,h)),c=document.createElement("canvas");
+ c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);
+ return new Promise(r=>c.toBlob(r,"image/jpeg",.7))}
+async function upPhotos(a,files){let ok=0;
+ for(const f of files){try{sv_("Compressing photo…");const b=await squash(f);if(!b||b.size>2e6)throw new Error("image too large");
+  const id="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);sv_("Uploading photo…");
+  const r=await fetch(PH+"?id="+id,{method:"POST",headers:{"x-edit-pin":PIN,"content-type":"image/jpeg"},body:b});if(!r.ok)throw new Error("upload failed ("+r.status+")");a.ph.push(id);ok++}
+  catch(err){alert("Could not upload "+f.name+": "+(err&&err.message||"unsupported image"))}}
+ if(ok){push();render()}else sv_("Editor mode")}
+
+/* ---------- events ---------- */
+const actOf=el=>{const c=el.closest(".card");return c?S.acts.find(z=>z.id===c.dataset.id):null};
+document.addEventListener("click",e=>{
+ const im=e.target.closest("img[data-ph]");if(im){$("lbi").src=im.src;$("lb").hidden=false;return}
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.tab)return show(b.dataset.tab);
+ if(b.dataset.f){filter=b.dataset.f;return render()}
+ if(b.id==="retry")return pull();
+ if(RO)return;
+ const x=b.dataset.x,a=actOf(b);
+ if(b.id==="addact"){const t=prompt("Activity title");if(!t||!t.trim())return;const g=prompt("Group (for example ELECTRICAL, MECHANICAL, UTILITIES or a new name)",filter!=="ALL"?filter:(groups()[0]||"GENERAL"));
+  const n={id:uid(),g:(g||"GENERAL").trim().toUpperCase(),t:t.trim(),r:"",n:"",c:"",m:"",d:0,da:0,ph:[],s:[]};S.acts.push(n);editing.add(n.id);dirty();render();const el=$("c"+n.id);if(el)el.scrollIntoView({block:"center"});return}
+ if(b.id==="rst"){if(confirm("Clear ALL logged progress and completion marks? This cannot be undone.")){S.acts.forEach(z=>{z.d=0;z.da=0;z.s.forEach(s=>s.p=null)});dirty();render()}return}
+ if(!x||!a)return;
+ if(x==="edit"){editing.has(a.id)?editing.delete(a.id):editing.add(a.id);render()}
+ else if(x==="done"){if(a.d){if(!confirm("Reopen this activity? Hours marked 100% will be cleared."))return;a.d=0;a.da=0;a.s.forEach(s=>{if(s.p>=100)s.p=null})}else{a.d=Date.now();a.da=0}dirty();render()}
+ else if(x==="qk"){const v=parseFloat(b.closest(".qk").querySelector("[data-q]").value);if(isNaN(v)||v<0||v>100)return alert("Enter a percentage from 0 to 100.");
+  if(!a.s.length)return alert("Add an hour first (+ Add hour).");const now=Date.now();let i=a.s.findIndex(s=>{const t=T(s.a);return now>=t&&now<t+s.h*H});
+  if(i<0){a.s.forEach((s,j)=>{if(T(s.a)<=now)i=j})}if(i<0)i=0;a.s[i].p=v;sync(a);dirty();render()}
+ else if(x==="addslot"||x==="addday"){let st;if(a.s.length)st=Math.max(...a.s.map(s=>T(s.a)+s.h*H));else{const d=new Date();if(x==="addday")d.setHours(0,0,0,0);else d.setMinutes(0,0,0);st=d.getTime()}
+  a.s.push({a:toL(st),h:x==="addday"?24:1,p:null});dirty();render()}
+ else if(x==="delslot"){const i=+b.closest(".slot").dataset.i;a.s.splice(i,1);sync(a);dirty();render()}
+ else if(x==="delact"){if(!confirm("Remove \""+a.t+"\" and its photos? This cannot be undone."))return;a.ph.forEach(id=>fetch(PH+"?id="+id,{method:"DELETE",headers:{"x-edit-pin":PIN}}).catch(()=>{}));S.acts=S.acts.filter(z=>z!==a);editing.delete(a.id);dirty();render()}
+ else if(x==="delph"){if(!confirm("Delete this photo?"))return;const id=b.dataset.p;a.ph=a.ph.filter(p=>p!==id);fetch(PH+"?id="+id,{method:"DELETE",headers:{"x-edit-pin":PIN}}).catch(()=>{});dirty();render()}});
+document.addEventListener("input",e=>{if(RO)return;const t=e.target,a=actOf(t);
+ if(t.dataset.s){S[t.dataset.s]=t.value;dirty();part();return}
+ if(t.dataset.w){S.weights[t.dataset.w]=Math.max(0,parseFloat(t.value)||0);dirty();part();return}
+ if(!a)return;
+ if(t.dataset.k){if(t.dataset.k==="d")return;a[t.dataset.k]=t.value;if(t.dataset.k==="g")return dirty();dirty();part();return}
+ const sl=t.closest(".slot");if(sl&&t.dataset.f){const s=a.s[+sl.dataset.i],f=t.dataset.f;
+  if(f==="p"){const v=parseFloat(t.value);s.p=isNaN(v)?null:clamp(v);sync(a)}else if(f==="h"){const v=parseFloat(t.value);if(v>0)s.h=v}else return;dirty();part()}});
+document.addEventListener("change",e=>{if(RO)return;const t=e.target,a=actOf(t);
+ if(t.dataset.x==="up"&&a){const fs=[...t.files];t.value="";if(fs.length)upPhotos(a,fs);return}
+ if(!a)return;
+ if(t.dataset.k==="g"){a.g=(t.value.trim()||"OTHER").toUpperCase();dirty();render();return}
+ if(t.dataset.k==="d"){const v=T(t.value);if(!isNaN(v)){a.d=v;a.da=0;dirty();part()}return}
+ const sl=t.closest(".slot");if(sl&&t.dataset.f==="a"){const s=a.s[+sl.dataset.i];if(t.value&&!isNaN(T(t.value))){s.a=t.value;srt(a);sync(a);dirty();render()}return}
+ if(NEEDR){NEEDR=false;render()}});
+$("lb").onclick=()=>{$("lb").hidden=true;$("lbi").removeAttribute("src")};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("lb").onclick()});
+
+/* ---------- loading & login ---------- */
+function mode(ed){RO=!ed;document.body.classList.toggle("ro",RO);$("lg").textContent=ed?"Editor log out":"Editor login";if(RO&&tab==="s")show("a")}
+let LAST={s:0,c:true};
+async function pull(){
+ try{const r=await fetch(API,{headers:PIN?{"x-edit-pin":PIN}:{},cache:"no-store"});LAST={s:r.status,c:true};if(!r.ok)throw new Error("HTTP "+r.status);
+  const j=await r.json();LAST.c=j.configured!==false;const ed=!!j.editor;
+  if(PIN&&!ed){PIN="";try{localStorage.removeItem("ptc_pin")}catch(e){}}
+  const changed=!READY||j.ts!==TS||ed===RO;
+  if(j.s&&(RO||ed)){if(j.ts!==TS||!READY)S=norm(j.s)}else if(!j.s&&!READY){S=norm(JSON.parse(JSON.stringify(SEED)))}
+  TS=j.ts;READY=true;ERR="";mode(ed);
+  if(ed){sv_("Editor mode");if(!j.s)push()}else{sv_(j.ts?"Updated "+sh(j.ts):"No updates yet");try{localStorage.setItem("ptc_cache",JSON.stringify({s:S,ts:j.ts}))}catch(e){}}
+  if(changed)render();else part()}
+ catch(e){if(!READY){ERR="Can't load the tracker. Check your connection.";render()}else if(RO)sv_("Offline, showing last data")}}
+$("lg").onclick=async()=>{
+ if(!RO){PIN="";try{localStorage.removeItem("ptc_pin")}catch(e){}TS=0;await pull();return}
+ const p=prompt("Enter editor PIN");if(!p)return;PIN=p.trim();TS=0;await pull();
+ if(RO){alert(LAST.s===0?"Can't reach the server. Check your connection.":LAST.s>=400?"Server error ("+LAST.s+"). The functions may not be deployed correctly.":!LAST.c?"EDIT_PIN is not set on the server. Add it in Netlify > Environment variables, then redeploy.":"Wrong PIN")}
+ else{try{localStorage.setItem("ptc_pin",PIN)}catch(e){}}};
+setInterval(()=>{if(document.hidden)return;if(RO)pull();else part()},30000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){if(RO)pull();else part()}});
+window.addEventListener("online",()=>{if(RO)pull();else push()});
+render();pull();
+</script>
+</body>
+</html>
